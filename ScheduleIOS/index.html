@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1017">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Расписание">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACmklEQVR42u3dPU4CURSAUSHTktDBAoyrcDlaQmWhlbHSwgpKXY6rMC6AZViYGMLPKCjv3TtzvsrYMPM4cx8zmjAYjSdn0q6GlkBwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIfgkOAQHIJDp6wJdTSzxcpbspxPgxzJIMJXajARU0llHFhEJjIkI3gVV6nO5Nh3wq93FzRcPb4HGSEVcGzLYOKXSgr7qH8rS0bYlSmNY2NskHGQj8KfP4Zk8BFuWyEj/lqVw7FOnoy/+Cg2PPxtRXAoLA57SsadxeQQHIJDcAgOwaGYNSmOct+/OJz0dlENFtsvh4htRZlxFB4b1V8XDsEhOASH4AhWrVtKt7Imh34o+kOwr4vYE1I4vGe2FcEhOASH4JDgEByCQ3AIDsUox+Pzj5fL7i39+fUbHFi0nVpkIrYV5cTR4bGR4hxNDsEhOASHeo8j/pOAbp+jyaG9NSkuLE9I4ej1/mJbERyCQ3AIDgkOwSE4BIfgUKByPD6/uX2IeWDPT/dwYNF2eF0lYltRThzBx0a64zQ5BIfgEByC48Cy3CK6lVXvalJclJ6QwtHT96Dv28pyPv3+2dfrHdf6uq2vp88c8oFU/cRhZ8m1p9ScHHzEX6uiODbI83GEjGJjo8Lk4COLjBAfSPkIuzKD0XhS/lVni9XO3/uivxYThcdGNRztRFSdRf1tpdY5k5FgchghwS+eEDgoiTlQY+FQqPxtRXAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEh+CQ4BAc+o8+AQ6eo5zVP4CXAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACmklEQVR42u3dPU4CURSAUSHTktDBAoyrcDlaQmWhlbHSwgpKXY6rMC6AZViYGMLPKCjv3TtzvsrYMPM4cx8zmjAYjSdn0q6GlkBwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSHBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIfgkOAQHIJDp6wJdTSzxcpbspxPgxzJIMJXajARU0llHFhEJjIkI3gVV6nO5Nh3wq93FzRcPb4HGSEVcGzLYOKXSgr7qH8rS0bYlSmNY2NskHGQj8KfP4Zk8BFuWyEj/lqVw7FOnoy/+Cg2PPxtRXAoLA57SsadxeQQHIJDcAgOwaGYNSmOct+/OJz0dlENFtsvh4htRZlxFB4b1V8XDsEhOASH4AhWrVtKt7Imh34o+kOwr4vYE1I4vGe2FcEhOASH4JDgEByCQ3AIDsUox+Pzj5fL7i39+fUbHFi0nVpkIrYV5cTR4bGR4hxNDsEhOASHeo8j/pOAbp+jyaG9NSkuLE9I4ej1/mJbERyCQ3AIDgkOwSE4BIfgUKByPD6/uX2IeWDPT/dwYNF2eF0lYltRThzBx0a64zQ5BIfgEByC48Cy3CK6lVXvalJclJ6QwtHT96Dv28pyPv3+2dfrHdf6uq2vp88c8oFU/cRhZ8m1p9ScHHzEX6uiODbI83GEjGJjo8Lk4COLjBAfSPkIuzKD0XhS/lVni9XO3/uivxYThcdGNRztRFSdRf1tpdY5k5FgchghwS+eEDgoiTlQY+FQqPxtRXAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEh+CQ4BAc+o8+AQ6eo5zVP4CXAAAAAElFTkSuQmCC">
+<title>Расписание уроков</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d1017; --surface: #161b25; --line: #262d3b; --text: #e9ecf2; --muted: #8a93a6;
+    --lesson: #7aa2ff; --break: #f2b661; --done: #6fd3a0; --danger: #ff7a7a;
+  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--bg); color: var(--text); overflow-x: hidden; max-width: 100%;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) max(16px, env(safe-area-inset-right, 0px))
+             calc(env(safe-area-inset-bottom, 0px) + 104px) max(16px, env(safe-area-inset-left, 0px));
+    max-width: 520px; margin: 0 auto;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  /* Главный виджет */
+  .widget { --accent: var(--lesson); background: var(--surface); border: 1px solid var(--line);
+    border-left: 5px solid var(--accent); border-radius: 22px; padding: 20px 20px 18px; }
+  .widget.break { --accent: var(--break); }
+  .widget.idle { --accent: var(--muted); }
+  .status { font-size: 14px; color: var(--accent); font-weight: 600; }
+  .title { font-size: 26px; font-weight: 700; line-height: 1.2; margin-top: 6px; overflow-wrap: anywhere; }
+  .room { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .timer { display: flex; align-items: baseline; gap: 8px; margin-top: 18px; }
+  .big { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .unit { font-size: 18px; color: var(--muted); }
+  .clock { margin-left: auto; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .6s linear; }
+  .next { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .next b { color: var(--text); font-weight: 600; }
+
+  /* Дни недели */
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0 14px; }
+  .day { position: relative; font-size: 15px; font-weight: 600; background: var(--surface); color: var(--muted);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 0; }
+  .day.sel { background: var(--lesson); border-color: var(--lesson); color: #0d1017; }
+  .day.today::after { content: ""; position: absolute; top: 6px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--done); }
+
+  /* Заголовок списка и кнопки */
+  .bar2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 2px 10px; }
+  .bar2 h2, .h2 { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .bar2 div { display: flex; gap: 8px; }
+  .btn { font-size: 14px; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; }
+  .btn.on { background: var(--lesson); border-color: var(--lesson); color: #0d1017; }
+
+  /* Список уроков */
+  .list { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .item { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px;
+    background: var(--surface); border: 2px solid transparent; border-radius: 16px; padding: 12px 14px; }
+  .item .n { font-size: 17px; font-weight: 700; color: var(--muted); }
+  .item .s { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .item .r { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .item .t { font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .item.past { opacity: .4; }
+  .item.past .s { text-decoration: line-through; }
+  .item.now { border-color: var(--lesson); background: #19223a; }
+  .item.now .n { color: var(--lesson); }
+  .empty { text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; padding: 28px 12px;
+    border: 1px dashed var(--line); border-radius: 16px; }
+
+  /* Редактор */
+  .item.edit { grid-template-columns: 28px 1fr 38px; align-items: start; }
+  .fields { display: grid; gap: 8px; }
+  .field { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px; width: 100%; min-width: 0; }
+  .field:focus { border-color: var(--lesson); outline: none; }
+  .del { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--danger); font-size: 16px; }
+  .add { width: 100%; padding: 13px; font-size: 15px; font-weight: 600; color: var(--lesson); background: transparent;
+    border: 1px dashed var(--lesson); border-radius: 14px; }
+  .add:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .bells { margin-top: 26px; }
+  .bells .h2 { margin: 0 2px 10px; }
+  .bellrow { display: grid; grid-template-columns: 24px 1fr 1fr 38px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .bellrow .n { font-weight: 700; color: var(--muted); }
+  /* Экраны и нижняя панель */
+  .screen { display: none; }
+  .screen.active { display: block; animation: screenIn .28s ease; }
+  @keyframes screenIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(22,27,37,.97);
+    border-top: 1px solid var(--line); padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 8px) max(16px, env(safe-area-inset-left, 0px)); }
+  .tabbar.hide { display: none; }
+  .tabs { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border: 0; background: none;
+    color: var(--muted); font-size: 12px; font-weight: 600; border-radius: 14px; transition: color .2s, background .2s; }
+  .tab svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab.active { color: var(--lesson); background: rgba(122,162,255,.12); }
+
+  /* Оценки */
+  .m5 { --c: 111,211,160; } .m4 { --c: 122,162,255; } .m3 { --c: 242,182,97; } .m2 { --c: 255,122,122; }
+  .widget.good { --accent: var(--done); } .widget.bad { --accent: var(--danger); }
+  .gh { margin: 20px 2px 10px; }
+  .gcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .ghead { display: grid; grid-template-columns: 1fr auto 40px; align-items: center; gap: 10px; }
+  .gcard .s { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .gcard .r { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .gavg { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; color: rgb(var(--c, 138,147,166)); }
+  .plus { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--lesson); background: rgba(122,162,255,.12);
+    color: var(--lesson); font-size: 24px; line-height: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .badge, .gbtn { color: rgb(var(--c)); background: rgba(var(--c), .14); border: 1px solid rgba(var(--c), .4); }
+  .badge { min-width: 40px; height: 40px; border-radius: 12px; font-size: 17px; font-weight: 700; }
+  .btn.small { margin-top: 12px; font-size: 13px; padding: 6px 12px; color: var(--danger); }
+
+  /* Модальное окно */
+  .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(5,7,10,.62); display: flex; align-items: flex-end; justify-content: center; }
+  .overlay[hidden] { display: none; }
+  .sheet { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 24px 24px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom, 0px) + 20px); animation: sheetIn .22s ease; }
+  @keyframes sheetIn { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sheet h3 { font-size: 20px; margin-bottom: 6px; }
+  .sheet .sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+  .gpick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .gbtn { font-size: 28px; font-weight: 800; padding: 16px 0; border-radius: 16px; }
+  .btn.wide { width: 100%; padding: 13px; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .acts .btn { padding: 13px; }
+  .btn.danger { background: var(--danger); border-color: var(--danger); color: #0d1017; }
+  /* ===== iPhone / Safari / «На экран Домой» ===== */
+  button { -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+  input, select, textarea { font-size: 16px; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  .field:not([type="time"]) { -webkit-appearance: none; appearance: none; }
+  .field { min-height: 44px; }
+  input[type="time"].field { display: block; padding: 9px 8px; text-align: left; }
+  input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+  .day, .btn { min-height: 44px; }
+  .tab { min-height: 52px; }
+  .del, .plus { width: 44px; height: 44px; }
+  .badge { min-width: 44px; height: 44px; }
+  .ghead { grid-template-columns: 1fr auto 44px; }
+  .item.edit { grid-template-columns: 28px 1fr 44px; }
+  .bellrow { grid-template-columns: 24px 1fr 1fr 44px; }
+  .bar2 { flex-wrap: wrap; }
+  .timer { flex-wrap: wrap; }
+  .big { font-size: clamp(44px, 16vw, 64px); }
+  @media (prefers-reduced-motion: reduce) { .bar i, .tab { transition: none; } .screen.active, .sheet { animation: none; } }
+</style>
+</head>
+<body>
+
+<main class="screen active" id="screenSchedule">
+<section class="widget idle" id="widget" aria-live="polite">
+  <div class="status" id="status"></div>
+  <div class="title" id="title"></div>
+  <div class="room" id="room"></div>
+  <div class="timer">
+    <span class="big" id="big"></span><span class="unit" id="unit"></span>
+    <span class="clock" id="clock"></span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="next" id="next"></div>
+</section>
+
+<nav class="days" id="days" aria-label="День недели"></nav>
+
+<div class="bar2">
+  <h2 id="listTitle"></h2>
+  <div>
+    <button class="btn" id="clearBtn" hidden>Очистить уроки</button>
+    <button class="btn" id="editBtn">Настроить</button>
+  </div>
+</div>
+<ol class="list" id="list"></ol>
+<section class="bells" id="bells" hidden></section>
+</main>
+
+<main class="screen" id="screenGrades">
+  <section class="widget idle" id="gsum" aria-live="polite">
+    <div class="status">Общий средний балл</div>
+    <div class="timer"><span class="big" id="gAvg">—</span><span class="unit" id="gCount"></span></div>
+  </section>
+  <h2 class="h2 gh">Предметы</h2>
+  <ul class="list" id="glist"></ul>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="Разделы">
+  <div class="tabs">
+    <button class="tab active" data-tab="schedule" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Расписание</button>
+    <button class="tab" data-tab="grades">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/></svg>Оценки</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+/* ===== Данные: по умолчанию уроков нет, всё настраивается в приложении ===== */
+const STORE_KEY = "lessonApp.v2";
+const DEFAULT_BELLS = [["08:30","09:10"],["09:25","10:05"],["10:25","11:05"],["11:25","12:05"],
+                       ["12:20","13:00"],["13:10","13:50"],["14:00","14:40"]];
+const DAY_SHORT = { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт" };
+const DAY_NOM = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница" };
+const FOR = { 1: "В понедельник", 2: "Во вторник", 3: "В среду", 4: "В четверг", 5: "В пятницу" };
+let BELLS, SCHEDULE;
+
+function loadData() {
+  BELLS = DEFAULT_BELLS.map(b => b.slice());
+  SCHEDULE = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (s && Array.isArray(s.bells) && s.schedule) {
+      const bl = s.bells.filter(b => Array.isArray(b) && b.length === 2).map(b => [String(b[0]), String(b[1])]);
+      if (bl.length) BELLS = bl;
+      for (let d = 1; d <= 5; d++)
+        SCHEDULE[d] = (Array.isArray(s.schedule[d]) ? s.schedule[d] : []).map(l => [String(l[0] || ""), String(l[1] || "")]);
+    }
+  } catch (e) {}
+}
+const okTime = t => /^\d{1,2}:\d{2}$/.test(t);
+function syncNative() { // передаём расписание виджету (работает только внутри APK)
+  try {
+    if (window.Android) Android.saveSchedule(JSON.stringify({
+      bells: BELLS.map(b => [okTime(b[0]) ? b[0] : "00:00", okTime(b[1]) ? b[1] : "00:00"]),
+      schedule: SCHEDULE
+    }));
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ bells: BELLS, schedule: SCHEDULE })); } catch (e) {}
+  syncNative();
+}
+
+/* ===== Вспомогательное ===== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const toSec = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t); return m ? m[1] * 3600 + m[2] * 60 : 0; };
+const fmtT = sec => pad(Math.floor(sec / 3600) % 24) + ":" + pad(Math.floor(sec / 60) % 60);
+const slots = () => BELLS.map(([a, b]) => ({ s: toSec(a), e: toSec(b), a: okTime(a) ? a : "00:00", b: okTime(b) ? b : "00:00" }));
+const nm = (l, i) => l[0].trim() || "Урок " + (i + 1);
+const fmtRoom = r => { r = r.trim(); return /^\d+[A-Za-zА-Яа-я]?$/.test(r) ? "каб. " + r : r; };
+const rm = l => fmtRoom(l[1]);
+function plural(n, f) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return f[0];
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return f[1];
+  return f[2];
+}
+const minWord = n => plural(n, ["минута", "минуты", "минут"]);
+
+let selected = null, editing = false, lastNow = new Date();
+
+function getState(day, nowSec) {
+  if (day < 1 || day > 5) return { type: "none" };
+  const SL = slots(), n = Math.min(SCHEDULE[day].length, SL.length);
+  if (!n) return { type: "none" };
+  for (let i = 0; i < n; i++) {
+    if (nowSec >= SL[i].s && nowSec < SL[i].e) return { type: "lesson", i, n };
+    if (nowSec < SL[i].s) return { type: i === 0 ? "before" : "break", i, n };
+  }
+  return { type: "done", i: n, n };
+}
+
+function nextDayText(from) {
+  const SL = slots();
+  let d = from;
+  for (let k = 1; k <= 5; k++) {
+    d = d >= 1 && d <= 4 ? d + 1 : 1;
+    const L = SCHEDULE[d];
+    if (L.length) {
+      const lab = k === 1 && from >= 1 && from <= 4 ? "Завтра" : FOR[d];
+      const r = rm(L[0]);
+      return `${lab}: <b>${esc(nm(L[0], 0))}</b> в ${SL[0].a}${r ? ", " + esc(r) : ""}`;
+    }
+  }
+  return "";
+}
+
+function setWidget(cls, status, title, room, big, unit, pct, next) {
+  $("widget").className = "widget " + cls;
+  $("status").textContent = status;
+  $("title").textContent = title;
+  $("room").textContent = room;
+  $("big").textContent = big;
+  $("unit").textContent = unit;
+  $("bar").style.width = pct + "%";
+  $("next").innerHTML = next;
+}
+
+function renderWidget(now) {
+  const dow = now.getDay();
+  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  $("clock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  const SL = slots();
+  const total = [1, 2, 3, 4, 5].reduce((a, d) => a + SCHEDULE[d].length, 0);
+  if (!total || !SL.length) {
+    setWidget("idle", "Расписание пусто", "Добавь свои уроки", "", "", "", 0,
+      "Нажми <b>Настроить</b> ниже и впиши предметы и кабинеты");
+    return;
+  }
+  const st = getState(dow, nowSec), L = SCHEDULE[dow] || [];
+  if (st.type === "none") {
+    const we = dow < 1 || dow > 5;
+    setWidget("idle", we ? "Выходной" : "Сегодня уроков нет", we ? "Уроков нет" : "Свободный день", "", "", "", 0, nextDayText(dow));
+  } else if (st.type === "lesson") {
+    const sl = SL[st.i], mins = Math.ceil((sl.e - nowSec) / 60);
+    const pct = ((nowSec - sl.s) / (sl.e - sl.s)) * 100;
+    const nx = st.i + 1 < st.n ? L[st.i + 1] : null;
+    const nr = nx ? rm(nx) : "";
+    setWidget("", `${st.i + 1}-й урок · до ${sl.b}`, nm(L[st.i], st.i), rm(L[st.i]), mins, `${minWord(mins)} до конца`, pct,
+      nx ? `Потом: <b>${esc(nm(nx, st.i + 1))}</b>${nr ? ", " + esc(nr) : ""}` : "Это последний урок на сегодня");
+  } else if (st.type === "break") {
+    const prev = SL[st.i - 1], nx = SL[st.i], mins = Math.ceil((nx.s - nowSec) / 60);
+    const pct = ((nowSec - prev.e) / (nx.s - prev.e)) * 100;
+    const r = rm(L[st.i]);
+    setWidget("break", "Перемена", "Скоро звонок", "", mins, `${minWord(mins)} до звонка`, pct,
+      `Дальше: <b>${st.i + 1}-й урок, ${esc(nm(L[st.i], st.i))}</b>${r ? ", " + esc(r) : ""}`);
+  } else if (st.type === "before") {
+    const mins = Math.ceil((SL[0].s - nowSec) / 60), h = Math.floor(mins / 60), m = mins % 60;
+    const r = rm(L[0]);
+    setWidget("idle", "Уроки ещё не начались", "Первый урок в " + SL[0].a, "",
+      h > 0 ? `${h} ч ${m} мин` : mins, h > 0 ? "до начала" : `${minWord(mins)} до начала`, 0,
+      `Первый: <b>${esc(nm(L[0], 0))}</b>${r ? ", " + esc(r) : ""}`);
+  } else {
+    setWidget("idle", "Уроки закончились", "На сегодня всё", "", "", "", 100, nextDayText(dow));
+  }
+}
+
+function renderDays(todayDow) {
+  $("days").innerHTML = "";
+  for (let d = 1; d <= 5; d++) {
+    const b = document.createElement("button");
+    b.className = "day" + (d === selected ? " sel" : "") + (d === todayDow ? " today" : "");
+    b.textContent = DAY_SHORT[d];
+    b.onclick = () => { selected = d; renderDays(todayDow); renderList(); };
+    $("days").appendChild(b);
+  }
+}
+
+function renderList() {
+  const now = lastNow, dow = now.getDay();
+  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const SL = slots(), L = SCHEDULE[selected];
+  $("listTitle").textContent = editing ? "Редактируешь: " + DAY_NOM[selected].toLowerCase() : DAY_NOM[selected];
+
+  if (editing) {
+    const full = L.length >= SL.length;
+    $("list").innerHTML = L.map((l, i) => `
+      <li class="item edit"><span class="n">${i + 1}</span>
+        <div class="fields">
+          <input class="field" data-i="${i}" data-f="0" value="${esc(l[0])}" placeholder="Предмет" maxlength="40" aria-label="Предмет ${i + 1}">
+          <input class="field" data-i="${i}" data-f="1" value="${esc(l[1])}" placeholder="Кабинет, например 41" maxlength="20" aria-label="Кабинет ${i + 1}">
+        </div>
+        <button class="del" data-del="${i}" aria-label="Удалить урок ${i + 1}">✕</button></li>`).join("") +
+      `<li><button class="add" data-add ${full ? "disabled" : ""}>+ Добавить урок</button>` +
+      (full ? `<p class="hint">Звонков всего ${SL.length}. Добавь звонок ниже, чтобы вписать больше уроков.</p>` : "") + `</li>`;
+  } else if (!L.length) {
+    $("list").innerHTML = `<li class="empty">На этот день уроков нет.<br>Нажми «Настроить», чтобы добавить.</li>`;
+  } else {
+    const st = selected === dow ? getState(selected, nowSec) : null;
+    $("list").innerHTML = L.map((l, i) => {
+      let cls = "item";
+      if (st && st.type !== "none") {
+        if (st.type === "lesson") cls += i < st.i ? " past" : i === st.i ? " now" : "";
+        else cls += i < st.i ? " past" : "";
+      }
+      const r = rm(l), t = SL[i] ? `${SL[i].a}<br>${SL[i].b}` : "";
+      return `<li class="${cls}"><span class="n">${i + 1}</span>
+        <div><div class="s">${esc(nm(l, i))}</div>${r ? `<div class="r">${esc(r)}</div>` : ""}</div>
+        <div class="t">${t}</div></li>`;
+    }).join("");
+  }
+  renderBells();
+}
+
+function renderBells() {
+  $("bells").hidden = !editing;
+  if (!editing) return;
+  $("bells").innerHTML = `<h2 class="h2">Время звонков</h2>` + BELLS.map((b, i) => `
+    <div class="bellrow"><span class="n">${i + 1}</span>
+      <input class="field" type="time" data-b="${i}" data-f="0" value="${esc(b[0])}" aria-label="Начало урока ${i + 1}">
+      <input class="field" type="time" data-b="${i}" data-f="1" value="${esc(b[1])}" aria-label="Конец урока ${i + 1}">
+      <button class="del" data-delbell="${i}" aria-label="Удалить звонок ${i + 1}" ${BELLS.length <= 1 ? "disabled" : ""}>✕</button></div>`).join("") +
+    `<button class="add" data-addbell>+ Добавить звонок</button>`;
+}
+
+/* ===== События редактора ===== */
+$("list").addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.i === undefined) return;
+  SCHEDULE[selected][+el.dataset.i][+el.dataset.f] = el.value;
+  save(); renderWidget(new Date());
+});
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.del !== undefined) SCHEDULE[selected].splice(+b.dataset.del, 1);
+  else if (b.hasAttribute("data-add") && SCHEDULE[selected].length < BELLS.length) SCHEDULE[selected].push(["", ""]);
+  else return;
+  save(); renderList(); renderWidget(new Date());
+});
+$("bells").addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.b === undefined) return;
+  BELLS[+el.dataset.b][+el.dataset.f] = el.value;
+  save(); renderWidget(new Date());
+});
+$("bells").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.delbell !== undefined && BELLS.length > 1) BELLS.splice(+b.dataset.delbell, 1);
+  else if (b.hasAttribute("data-addbell")) {
+    const last = BELLS.length ? toSec(BELLS[BELLS.length - 1][1]) : 8 * 3600 + 20 * 60;
+    BELLS.push([fmtT(last + 600), fmtT(last + 3000)]);
+  } else return;
+  save(); renderList(); renderWidget(new Date());
+});
+$("editBtn").onclick = () => {
+  editing = !editing;
+  $("editBtn").textContent = editing ? "Готово" : "Настроить";
+  $("editBtn").classList.toggle("on", editing);
+  $("clearBtn").hidden = !editing;
+  renderList();
+};
+$("clearBtn").onclick = () => confirmSheet("Очистить уроки?",
+  "Все уроки и кабинеты со всех дней будут удалены. Время звонков и оценки останутся.", "Очистить", () => {
+    for (let d = 1; d <= 5; d++) SCHEDULE[d] = [];
+    save(); renderList(); renderWidget(new Date());
+  });
+
+/* ===== Модальное окно (вместо confirm, который в WebView не работает) ===== */
+let sheetCb = null;
+function openSheet(html, cb) {
+  $("sheet").innerHTML = html; sheetCb = cb; $("overlay").hidden = false;
+  const b = $("sheet").querySelector("button"); if (b) b.focus();
+}
+function closeSheet() { $("overlay").hidden = true; sheetCb = null; }
+function confirmSheet(title, text, okLabel, onOk) {
+  openSheet(`<h3>${esc(title)}</h3><p class="sub">${esc(text)}</p>
+    <div class="acts"><button class="btn" data-act="cancel">Отмена</button><button class="btn danger" data-act="ok">${esc(okLabel)}</button></div>`,
+    act => { if (act === "ok") onOk(); closeSheet(); });
+}
+$("overlay").addEventListener("click", e => {
+  if (e.target === $("overlay")) return closeSheet();
+  const b = e.target.closest("[data-act]");
+  if (b && sheetCb) sheetCb(b.dataset.act, b.dataset.v);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("overlay").hidden) closeSheet(); });
+
+/* ===== Оценки ===== */
+const GRADES_KEY = "lessonApp.grades.v1";
+let GRADES = {}, GSUBJ = [];
+function loadGrades() {
+  try {
+    const g = JSON.parse(localStorage.getItem(GRADES_KEY) || "{}");
+    for (const k in g) {
+      if (!g[k] || !Array.isArray(g[k].marks)) continue;
+      const marks = g[k].marks.map(Number).filter(v => Number.isInteger(v) && v >= 2 && v <= 5);
+      if (marks.length) GRADES[k] = { name: String(g[k].name || k), marks };
+    }
+  } catch (e) {}
+}
+function saveGrades() {
+  for (const k in GRADES) if (!GRADES[k].marks.length) delete GRADES[k];
+  try { localStorage.setItem(GRADES_KEY, JSON.stringify(GRADES)); } catch (e) {}
+}
+const skey = s => s.trim().toLowerCase().replace(/\s+/g, " ");
+/* Предметы = уникальные названия из расписания + «осиротевшие» предметы, у которых есть оценки */
+function subjects() {
+  const out = [], seen = new Set();
+  for (let d = 1; d <= 5; d++) SCHEDULE[d].forEach(l => {
+    const name = l[0].trim().replace(/\s+/g, " ");
+    if (!name) return;
+    const k = skey(name);
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ key: k, name, inSchedule: true, marks: GRADES[k] ? GRADES[k].marks : [] });
+  });
+  for (const k in GRADES) if (!seen.has(k)) out.push({ key: k, name: GRADES[k].name, inSchedule: false, marks: GRADES[k].marks });
+  return out;
+}
+const avgOf = m => m.reduce((a, b) => a + b, 0) / m.length;
+const fmtAvg = n => n.toFixed(2).replace(".", ",");
+const avgCls = a => a >= 4.5 ? "m5" : a >= 3.5 ? "m4" : a >= 2.5 ? "m3" : "m2";
+const markWord = n => plural(n, ["оценка", "оценки", "оценок"]);
+
+function renderGrades() {
+  GSUBJ = subjects();
+  const all = GSUBJ.flatMap(s => s.marks);
+  if (all.length) {
+    const a = avgOf(all);
+    $("gAvg").textContent = fmtAvg(a);
+    $("gCount").textContent = `${all.length} ${markWord(all.length)}`;
+    $("gsum").className = "widget " + { m5: "good", m4: "", m3: "break", m2: "bad" }[avgCls(a)];
+  } else {
+    $("gAvg").textContent = "—"; $("gCount").textContent = "оценок пока нет"; $("gsum").className = "widget idle";
+  }
+  if (!GSUBJ.length) {
+    $("glist").innerHTML = `<li class="empty">Предметов пока нет.<br>Добавь уроки в расписание, и они появятся здесь автоматически.</li>`;
+    return;
+  }
+  $("glist").innerHTML = GSUBJ.map((s, i) => {
+    const n = s.marks.length, a = n ? avgOf(s.marks) : null;
+    return `<li class="gcard"><div class="ghead">
+      <div><div class="s">${esc(s.name)}</div><div class="r">${n ? n + " " + markWord(n) : "оценок пока нет"}${s.inSchedule ? "" : " · нет в расписании"}</div></div>
+      <div class="gavg ${a === null ? "" : avgCls(a)}">${a === null ? "—" : fmtAvg(a)}</div>
+      <button class="plus" data-add="${i}" aria-label="Добавить оценку: ${esc(s.name)}">+</button></div>
+      ${n ? `<div class="badges">${s.marks.map((v, j) =>
+        `<button class="badge m${v}" data-del="${i}" data-j="${j}" aria-label="Оценка ${v}, нажми чтобы удалить">${v}</button>`).join("")}</div>` : ""}
+      ${s.inSchedule ? "" : `<button class="btn small" data-rm="${i}">Убрать предмет и оценки</button>`}</li>`;
+  }).join("");
+}
+function addMark(s, v) {
+  if (!GRADES[s.key]) GRADES[s.key] = { name: s.name, marks: [] };
+  GRADES[s.key].name = s.name;
+  GRADES[s.key].marks.push(v);
+  saveGrades(); renderGrades();
+}
+$("glist").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.add !== undefined) {
+    const s = GSUBJ[+b.dataset.add];
+    openSheet(`<h3>Новая оценка</h3><p class="sub">${esc(s.name)}</p>
+      <div class="gpick">${[2, 3, 4, 5].map(v => `<button class="gbtn m${v}" data-act="add" data-v="${v}">${v}</button>`).join("")}</div>
+      <button class="btn wide" data-act="cancel">Отмена</button>`,
+      (act, v) => { if (act === "add") addMark(s, +v); closeSheet(); });
+  } else if (b.dataset.del !== undefined) {
+    const s = GSUBJ[+b.dataset.del], j = +b.dataset.j;
+    confirmSheet("Удалить оценку?", `Оценка ${s.marks[j]} по предмету «${s.name}» будет удалена.`, "Удалить", () => {
+      GRADES[s.key].marks.splice(j, 1); saveGrades(); renderGrades();
+    });
+  } else if (b.dataset.rm !== undefined) {
+    const s = GSUBJ[+b.dataset.rm];
+    confirmSheet("Убрать предмет?", `Предмета «${s.name}» нет в расписании. Все его оценки будут удалены.`, "Убрать", () => {
+      delete GRADES[s.key]; saveGrades(); renderGrades();
+    });
+  }
+});
+
+/* ===== Нижняя панель ===== */
+function showTab(name) {
+  $("screenSchedule").classList.toggle("active", name === "schedule");
+  $("screenGrades").classList.toggle("active", name === "grades");
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle("active", on);
+    if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+  });
+  if (name === "grades") renderGrades();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+// пока открыта клавиатура, панель прячем, чтобы не съедала экран
+document.addEventListener("focusin", e => { if (e.target.matches("input")) $("tabbar").classList.add("hide"); });
+document.addEventListener("focusout", () => setTimeout(() => {
+  if (!document.activeElement || !document.activeElement.matches("input")) $("tabbar").classList.remove("hide");
+}, 150));
+
+/* ===== Запуск ===== */
+loadData();
+loadGrades();
+syncNative();
+function tick() {
+  const now = new Date();
+  const prevMin = lastNow.getMinutes(), prevDay = lastNow.getDay();
+  lastNow = now;
+  if (selected === null) {
+    selected = now.getDay() >= 1 && now.getDay() <= 5 ? now.getDay() : 1;
+    renderDays(now.getDay()); renderList();
+  } else if (prevDay !== now.getDay()) renderDays(now.getDay());
+  renderWidget(now);
+  if (!editing && prevMin !== now.getMinutes()) renderList();
+}
+tick();
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { tick(); if (!editing) renderList(); } });
+</script>
+</body>
+</html>
